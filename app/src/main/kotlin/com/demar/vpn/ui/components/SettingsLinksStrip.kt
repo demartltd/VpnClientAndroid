@@ -18,7 +18,8 @@ private val SocialLinks = listOf(
   R.drawable.ic_brand_x to "https://x.com/DemarLtd",
   R.drawable.ic_brand_bluesky to "https://bsky.app/profile/demarltd.bsky.social/",
   R.drawable.ic_brand_threads to "https://www.threads.com/@demarltd",
-  R.drawable.ic_brand_telegram to "https://t.me/demarproxy",
+  R.drawable.ic_brand_telegram to "https://t.me/demarvpn",
+  R.drawable.ic_brand_github to "https://github.com/demartltd/VpnClientAndroid",
 )
 
 fun openSocialLink(context: android.content.Context, url: String) {
