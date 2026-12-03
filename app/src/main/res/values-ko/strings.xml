@@ -86,12 +86,29 @@
     <string name="account_subscription">구독</string>
     <string name="account_plan">요금제</string>
     <string name="account_expires">만료</string>
+    <string name="account_expires_near">%1$s, %2$s</string>
     <string name="account_expires_with_days">%1$s (%2$s)</string>
     <plurals name="account_in_days">
         <item quantity="one">%d일</item>
         <item quantity="other">%d일</item>
     </plurals>
     <string name="account_expires_today">오늘</string>
+    <string name="account_expires_tomorrow">내일</string>
+    <string name="account_expires_day_after_tomorrow">모레</string>
+    <string-array name="account_expires_months">
+        <item>1월</item>
+        <item>2월</item>
+        <item>3월</item>
+        <item>4월</item>
+        <item>5월</item>
+        <item>6월</item>
+        <item>7월</item>
+        <item>8월</item>
+        <item>9월</item>
+        <item>10월</item>
+        <item>11월</item>
+        <item>12월</item>
+    </string-array>
     <string name="account_buy">구독 구매</string>
     <string name="account_extend">구독 갱신</string>
     <string name="sub_alert_expiry_title">구독이 만료됩니다!</string>

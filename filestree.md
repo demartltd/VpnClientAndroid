@@ -17,7 +17,7 @@ app/src/main/kotlin/com/demar/vpn/
 │   ├── vpn/                     # SingBoxConfigBuilder, VpnController, OpenFluxSidecar, RuleSets (bundled .srs), TunSettingsStore, TunGroupsApi
 │   ├── network/                 # UplinkIpv4, RawTextFetcher, probes
 │   ├── auth/                    # AuthApi, AuthSessionStore, AuthRepository
-│   ├── account/                 # VpnAccountApi (/vpn/account, notify, traffic, promo); PayApi (/vpn/pay/plans, create)
+│   ├── account/                 # VpnAccountApi + ExpiresFormat; PayApi (/vpn/pay/plans, create); promo/traffic/notify
 │   ├── support/                 # SupportApi + cache/unread; csauth API (channel android, sourceId=2; album ≤10 WebP)
 │   ├── servers/                 # ServersApi + ServersStore (favorites / filters)
 │   ├── update/                  # AndroidReleaseApi + AppUpdate + UpdateDownloadService (FGS dataSync) + UpdateChannelStore

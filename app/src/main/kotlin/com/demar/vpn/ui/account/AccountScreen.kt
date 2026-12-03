@@ -43,7 +43,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,9 +57,9 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
@@ -69,6 +68,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.demar.vpn.R
 import com.demar.vpn.data.account.AccountStore
+import com.demar.vpn.data.account.ExpiresFormat
 import com.demar.vpn.data.account.VpnAccount
 import com.demar.vpn.data.account.VpnAccountApi
 import com.demar.vpn.data.auth.AuthException
@@ -82,13 +82,6 @@ import com.demar.vpn.ui.components.SettingsGroup
 import com.demar.vpn.ui.components.StaticSheetDragHandle
 import com.demar.vpn.ui.components.mainTabPadding
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.time.temporal.ChronoUnit
-import java.util.Locale
 
 private const val FamilySlots = 4
 private const val FamilyOccupiedStub = 3
@@ -108,7 +101,6 @@ fun AccountScreen(
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val scope = rememberCoroutineScope()
-    val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val account by AccountStore.account.collectAsStateWithLifecycle()
     val traffic by AccountStore.traffic.collectAsStateWithLifecycle()
     val loading by AccountStore.loading.collectAsStateWithLifecycle()
@@ -123,18 +115,8 @@ fun AccountScreen(
     val isFree = rawPlan.equals("free", ignoreCase = true)
     val plan = rawPlan?.replaceFirstChar { it.uppercase() }
       ?: stringResource(R.string.account_vpn_unknown)
-    val expires = (account?.vpnExpiresAt ?: user.vpnExpiresAt)?.let { iso ->
-      runCatching {
-        val date = Instant.parse(iso).atZone(ZoneOffset.UTC).toLocalDate()
-        val formatted = date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale))
-        val days = ChronoUnit.DAYS.between(LocalDate.now(ZoneOffset.UTC), date).toInt()
-        val relative = when {
-          days > 0 -> pluralStringResource(R.plurals.account_in_days, days, days)
-          else -> stringResource(R.string.account_expires_today)
-        }
-        stringResource(R.string.account_expires_with_days, formatted, relative)
-      }.getOrNull()
-    }
+    val expiresIso = account?.vpnExpiresAt ?: user.vpnExpiresAt
+    val expires = if (isFree) null else accountExpiresLabel(expiresIso)
 
     fun setNotify(news: Boolean? = null, important: Boolean? = null) {
       val cur = account ?: return
@@ -226,7 +208,7 @@ fun AccountScreen(
       SettingsGroup {
         SubscriptionCard(
           plan = plan,
-          expires = if (isFree) null else expires,
+          expires = expires,
           isFree = isFree,
           loading = loading && account == null,
           onPurchase = { onPurchase(isFree) },
@@ -286,6 +268,31 @@ fun AccountScreen(
         },
       )
     }
+  }
+}
+
+/** Parity Windows: near `Today, 3 March 2026, 15:04`; else `3 March 2026, 15:04 (5 days)`. */
+@Composable
+private fun accountExpiresLabel(iso: String?): String? {
+  val local = ExpiresFormat.parseLocal(iso ?: return null) ?: return null
+  val months = stringArrayResource(R.array.account_expires_months)
+  val formatted = ExpiresFormat.dateTime(local, months)
+  val days = ExpiresFormat.daysUntil(iso) ?: return null
+  val near = when {
+    days <= 0 -> stringResource(R.string.account_expires_today)
+    days == 1 -> stringResource(R.string.account_expires_tomorrow)
+    days == 2 -> stringResource(R.string.account_expires_day_after_tomorrow)
+    else -> null
+  }
+  return if (near != null) {
+    val cap = near.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+    stringResource(R.string.account_expires_near, cap, formatted)
+  } else {
+    stringResource(
+      R.string.account_expires_with_days,
+      formatted,
+      pluralStringResource(R.plurals.account_in_days, days, days),
+    )
   }
 }
 

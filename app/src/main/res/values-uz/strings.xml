@@ -86,12 +86,29 @@
     <string name="account_subscription">Obuna</string>
     <string name="account_plan">Tarif</string>
     <string name="account_expires">Tugash sanasi</string>
+    <string name="account_expires_near">%1$s, %2$s</string>
     <string name="account_expires_with_days">%1$s (%2$s)</string>
     <plurals name="account_in_days">
         <item quantity="one">%d kun</item>
         <item quantity="other">%d kun</item>
     </plurals>
     <string name="account_expires_today">bugun</string>
+    <string name="account_expires_tomorrow">ertaga</string>
+    <string name="account_expires_day_after_tomorrow">indinga</string>
+    <string-array name="account_expires_months">
+        <item>yanvar</item>
+        <item>fevral</item>
+        <item>mart</item>
+        <item>aprel</item>
+        <item>may</item>
+        <item>iyun</item>
+        <item>iyul</item>
+        <item>avgust</item>
+        <item>sentabr</item>
+        <item>oktabr</item>
+        <item>noyabr</item>
+        <item>dekabr</item>
+    </string-array>
     <string name="account_buy">Obuna sotib olish</string>
     <string name="account_extend">Obunani uzaytirish</string>
     <string name="sub_alert_expiry_title">Obuna tugayapti!</string>

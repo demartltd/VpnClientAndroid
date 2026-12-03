@@ -86,6 +86,7 @@
     <string name="account_subscription">Підписка</string>
     <string name="account_plan">План</string>
     <string name="account_expires">Закінчується</string>
+    <string name="account_expires_near">%1$s, %2$s</string>
     <string name="account_expires_with_days">%1$s (%2$s)</string>
     <plurals name="account_in_days">
         <item quantity="one">%d день</item>
@@ -94,6 +95,22 @@
         <item quantity="other">%d днів</item>
     </plurals>
     <string name="account_expires_today">сьогодні</string>
+    <string name="account_expires_tomorrow">завтра</string>
+    <string name="account_expires_day_after_tomorrow">післязавтра</string>
+    <string-array name="account_expires_months">
+        <item>січня</item>
+        <item>лютого</item>
+        <item>березня</item>
+        <item>квітня</item>
+        <item>травня</item>
+        <item>червня</item>
+        <item>липня</item>
+        <item>серпня</item>
+        <item>вересня</item>
+        <item>жовтня</item>
+        <item>листопада</item>
+        <item>грудня</item>
+    </string-array>
     <string name="account_buy">Купити підписку</string>
     <string name="account_extend">Продовжити підписку</string>
     <string name="sub_alert_expiry_title">Підписка закінчується!</string>

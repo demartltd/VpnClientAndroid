@@ -86,12 +86,29 @@
     <string name="account_subscription">सदस्यता</string>
     <string name="account_plan">प्लान</string>
     <string name="account_expires">समाप्ति</string>
+    <string name="account_expires_near">%1$s, %2$s</string>
     <string name="account_expires_with_days">%1$s (%2$s)</string>
     <plurals name="account_in_days">
         <item quantity="one">%d दिन</item>
         <item quantity="other">%d दिन</item>
     </plurals>
     <string name="account_expires_today">आज</string>
+    <string name="account_expires_tomorrow">कल</string>
+    <string name="account_expires_day_after_tomorrow">परसों</string>
+    <string-array name="account_expires_months">
+        <item>जनवरी</item>
+        <item>फ़रवरी</item>
+        <item>मार्च</item>
+        <item>अप्रैल</item>
+        <item>मई</item>
+        <item>जून</item>
+        <item>जुलाई</item>
+        <item>अगस्त</item>
+        <item>सितंबर</item>
+        <item>अक्टूबर</item>
+        <item>नवंबर</item>
+        <item>दिसंबर</item>
+    </string-array>
     <string name="account_buy">सदस्यता खरीदें</string>
     <string name="account_extend">सदस्यता नवीनीकृत करें</string>
     <string name="sub_alert_expiry_title">सदस्यता समाप्त हो रही है!</string>

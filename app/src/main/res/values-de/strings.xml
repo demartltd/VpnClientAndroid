@@ -86,12 +86,29 @@
     <string name="account_subscription">Abo</string>
     <string name="account_plan">Tarif</string>
     <string name="account_expires">Läuft ab</string>
+    <string name="account_expires_near">%1$s, %2$s</string>
     <string name="account_expires_with_days">%1$s (%2$s)</string>
     <plurals name="account_in_days">
         <item quantity="one">%d Tag</item>
         <item quantity="other">%d Tage</item>
     </plurals>
     <string name="account_expires_today">heute</string>
+    <string name="account_expires_tomorrow">morgen</string>
+    <string name="account_expires_day_after_tomorrow">übermorgen</string>
+    <string-array name="account_expires_months">
+        <item>Januar</item>
+        <item>Februar</item>
+        <item>März</item>
+        <item>April</item>
+        <item>Mai</item>
+        <item>Juni</item>
+        <item>Juli</item>
+        <item>August</item>
+        <item>September</item>
+        <item>Oktober</item>
+        <item>November</item>
+        <item>Dezember</item>
+    </string-array>
     <string name="account_buy">Abo kaufen</string>
     <string name="account_extend">Abo verlängern</string>
     <string name="sub_alert_expiry_title">Abo läuft ab!</string>

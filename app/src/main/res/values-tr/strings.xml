@@ -86,12 +86,29 @@
     <string name="account_subscription">Abonelik</string>
     <string name="account_plan">Plan</string>
     <string name="account_expires">Bitiş</string>
+    <string name="account_expires_near">%1$s, %2$s</string>
     <string name="account_expires_with_days">%1$s (%2$s)</string>
     <plurals name="account_in_days">
         <item quantity="one">%d gün</item>
         <item quantity="other">%d gün</item>
     </plurals>
     <string name="account_expires_today">bugün</string>
+    <string name="account_expires_tomorrow">yarın</string>
+    <string name="account_expires_day_after_tomorrow">öbür gün</string>
+    <string-array name="account_expires_months">
+        <item>Ocak</item>
+        <item>Şubat</item>
+        <item>Mart</item>
+        <item>Nisan</item>
+        <item>Mayıs</item>
+        <item>Haziran</item>
+        <item>Temmuz</item>
+        <item>Ağustos</item>
+        <item>Eylül</item>
+        <item>Ekim</item>
+        <item>Kasım</item>
+        <item>Aralık</item>
+    </string-array>
     <string name="account_buy">Abonelik satın al</string>
     <string name="account_extend">Aboneliği yenile</string>
     <string name="sub_alert_expiry_title">Abonelik sona eriyor!</string>

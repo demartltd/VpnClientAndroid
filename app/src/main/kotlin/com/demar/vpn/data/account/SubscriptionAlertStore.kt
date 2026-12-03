@@ -12,7 +12,7 @@ object SubscriptionAlertStore {
   const val ExpiryEarlyMinMs = 24L * 60 * 60 * 1000
   /** Final warning: last 18h until expiry. Gap (18h, 24h] is silent. */
   const val ExpiryFinalMaxMs = 18L * 60 * 60 * 1000
-  const val ExpiryCooldownMs = 3L * 60 * 60 * 1000
+  const val ExpiryCooldownMs = 16L * 60 * 60 * 1000
   /** FREE traffic upsell cooldown. */
   const val TrafficCooldownMs = 6L * 60 * 60 * 1000
 

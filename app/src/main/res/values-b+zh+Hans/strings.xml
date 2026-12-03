@@ -86,12 +86,29 @@
     <string name="account_subscription">订阅</string>
     <string name="account_plan">套餐</string>
     <string name="account_expires">到期</string>
+    <string name="account_expires_near">%1$s, %2$s</string>
     <string name="account_expires_with_days">%1$s（%2$s）</string>
     <plurals name="account_in_days">
         <item quantity="one">%d 天</item>
         <item quantity="other">%d 天</item>
     </plurals>
     <string name="account_expires_today">今天</string>
+    <string name="account_expires_tomorrow">明天</string>
+    <string name="account_expires_day_after_tomorrow">后天</string>
+    <string-array name="account_expires_months">
+        <item>1月</item>
+        <item>2月</item>
+        <item>3月</item>
+        <item>4月</item>
+        <item>5月</item>
+        <item>6月</item>
+        <item>7月</item>
+        <item>8月</item>
+        <item>9月</item>
+        <item>10月</item>
+        <item>11月</item>
+        <item>12月</item>
+    </string-array>
     <string name="account_buy">购买订阅</string>
     <string name="account_extend">续订</string>
     <string name="sub_alert_expiry_title">订阅即将到期！</string>
