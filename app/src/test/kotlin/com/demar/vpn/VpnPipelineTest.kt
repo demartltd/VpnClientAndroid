@@ -651,14 +651,15 @@ class VpnPipelineTest {
     assertEquals("127.0.0.1", plan.uplinkHost)
     assertEquals("socks", plan.proxyOutbound["type"])
     assertEquals(11080, plan.proxyOutbound["server_port"])
-    assertTrue(plan.tun.bootstrapDomains.contains("boards.yandex.ru"))
+    assertTrue(plan.tun.bootstrapDomains.contains("telemost.yandex.ru"))
+    assertTrue(plan.tun.bootstrapDomains.contains("cloud-api.yandex.ru"))
     val cfg = JSONObject(SingBoxConfigBuilder.buildTunConfigJson(plan))
     val proxy = cfg.getJSONArray("outbounds").getJSONObject(0)
     assertEquals("socks", proxy.getString("type"))
     assertEquals(11080, proxy.getInt("server_port"))
     assertEquals("5", proxy.getString("version"))
     val dnsRules = cfg.getJSONObject("dns").optJSONArray("rules") ?: JSONArray()
-    assertTrue(dnsHasSuffix(dnsRules, "boards.yandex.ru"))
+    assertTrue(dnsHasSuffix(dnsRules, "telemost.yandex.ru"))
   }
 
   private fun dnsHasSuffix(rules: JSONArray, host: String): Boolean =

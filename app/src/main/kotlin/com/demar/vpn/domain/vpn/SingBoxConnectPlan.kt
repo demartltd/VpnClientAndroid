@@ -130,11 +130,16 @@ data class SingBoxConnectPlan(
     }
 
     /**
-     * Carrier roots kept DIRECT (domain_suffix). Covers boards.yandex.ru
-     * (incl. socket*.boards.yandex.ru) and parent Yandex hosts if needed.
+     * Carrier roots kept DIRECT (domain_suffix). Telemost + Boards + Yandex API/SFU.
      */
     val OPENFLUX_ANTI_LOOP_DOMAINS: List<String> =
-      listOf("boards.yandex.ru", "yandex.ru", "yandex.net")
+      listOf(
+        "telemost.yandex.ru",
+        "cloud-api.yandex.ru",
+        "boards.yandex.ru",
+        "yandex.ru",
+        "yandex.net",
+      )
 
     private fun of(
       uplink: String,

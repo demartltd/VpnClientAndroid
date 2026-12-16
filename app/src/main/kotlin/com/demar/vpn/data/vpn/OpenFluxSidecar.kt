@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Local OpenFlux SOCKS5 (127.0.0.1:11080). Package excluded from TUN → Boards anti-loop.
+ * Local OpenFlux SOCKS5 (127.0.0.1:11080). Package excluded from TUN → carrier anti-loop.
  * Does not restart on network/VPN flips (OFX uses physical path via exclude_package);
  * only recovers a dead SOCKS port. Exit serves one client key — restart thrash kills the session.
  */
@@ -65,16 +65,17 @@ object OpenFluxSidecar {
     val host = profile.server
     val port = profile.port
     val socks = "$host:$port"
-    AppLog.append("[ofx] start socks=$socks bin=${bin.absolutePath}")
-    // Single-transport mode needs --url= (same as exit unit). --boards-url is multi-only.
+    AppLog.append("[ofx] start socks=$socks transport=${cfg.transport} bin=${bin.absolutePath}")
+    // Single-transport mode needs --url= (same as exit unit). Match link transport (telemost/boards).
     val proc = ProcessBuilder(
       bin.absolutePath,
       "--role=client",
       "--inbound=socks5",
       "--socks5=$socks",
-      "--transport=boards",
+      "--transport=${cfg.transport}",
       "--url=${cfg.boardsUrl}",
       "--encryption-key-file=${secretFile.absolutePath}",
+      "--session-context=http://#",
       "--cookie-store=${File(work, "cookies.json").absolutePath}",
     ).directory(work).redirectErrorStream(true).start()
     processRef.set(proc)

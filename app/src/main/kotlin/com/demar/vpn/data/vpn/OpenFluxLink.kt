@@ -6,16 +6,18 @@ import java.util.Base64
 import java.util.zip.Inflater
 import java.util.zip.InflaterInputStream
 
-/** Decoded openflux://v1 share link (Yandex Boards carrier). */
+/** Decoded openflux://v1 share link (Yandex Telemost / Boards carrier). */
 data class OpenFluxLinkConfig(
   val secret: String,
+  /** Carrier document/conference URL. */
   val boardsUrl: String,
+  val transport: String,
 )
 
 object OpenFluxLink {
   private const val PREFIX = "openflux://v1/"
   private const val MAX_PAYLOAD = 16 * 1024
-  private const val TRANSPORT = "boards"
+  private val KNOWN = setOf("telemost", "boards", "yandex", "vyandex", "mailru")
 
   fun decode(link: String): OpenFluxLinkConfig {
     val trimmed = link.trim()
@@ -29,17 +31,29 @@ object OpenFluxLink {
     require(secret.length >= 16) { "short secret" }
     val transports = json.optJSONArray("transports")
       ?: throw IllegalArgumentException("no transports")
+    var transport = ""
     var url = ""
     for (i in 0 until transports.length()) {
       val t = transports.optJSONObject(i) ?: continue
-      if (t.optString("type") == TRANSPORT) {
-        url = t.optString("url").trim()
-        if (url.isNotEmpty()) break
+      val type = t.optString("type").trim()
+      val u = t.optString("url").trim()
+      if (type.isEmpty() || u.isEmpty()) continue
+      if (KNOWN.contains(type) || transport.isEmpty()) {
+        transport = type
+        url = u
+        if (KNOWN.contains(type)) break
       }
     }
     if (url.isEmpty()) url = json.optString("context").trim()
-    require(url.isNotEmpty()) { "boards url missing" }
-    return OpenFluxLinkConfig(secret = secret, boardsUrl = url)
+    if (transport.isEmpty()) {
+      transport = when {
+        url.contains("telemost.yandex", ignoreCase = true) -> "telemost"
+        url.contains("boards.yandex", ignoreCase = true) -> "boards"
+        else -> "telemost"
+      }
+    }
+    require(url.isNotEmpty()) { "carrier url missing" }
+    return OpenFluxLinkConfig(secret = secret, boardsUrl = url, transport = transport)
   }
 
   private fun normalizeBody(b: String): String =

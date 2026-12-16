@@ -365,10 +365,9 @@ class ServersApiParseTest {
 
   @Test
   fun parseOpenFlux_fromClientConfigJson() {
-    val boardsUrl =
-      "https://boards.yandex.ru/whiteboard/?hash=459ab47af011b698e27f9870841138c7"
+    val telemostUrl = "https://telemost.yandex.ru/j/12345678901234"
     val link =
-      "openflux://v1/rY5RCoMwEETP4n6rMa01MSA9SOnHJllJoagkK1XEuxelR-jfMA_ezAaJXCQG8wuFbAoXMKYsgxzcODAtBw3MUzJC2BGjT-WKg6eljLP4hBfT2Yp7wBS6-tairRX2lZS2aTVdVN9qVelayqt26tR6cmDAIrtAHnLgiEOaxsgJzGMDXic6-DkGOczx_d8P-3P_Ag"
+      "openflux://v1/lY1bCsIwEEXX0vvdNtZH1WxF_IjJQJCahJkptJTuXSq6AP8OXM49C4Q8k8J-oen6xkfHUlWo4XNSmrY1qhaxxigN9Mqi7exSoKnl0TxNtz8cT_35ct1t9PECeVg8nPpIATWUXZKSWQX2tkDnQrD4vaHGyMOfmfW-vgE"
     val config = JSONObject()
       .put("engine", "openflux_socks")
       .put("openfluxLink", link)
@@ -394,7 +393,8 @@ class ServersApiParseTest {
     assertTrue(ofx.hasCredentials)
     val decoded = OpenFluxLink.decode(link)
     assertEquals("secret-16-chars!!", decoded.secret)
-    assertEquals(boardsUrl, decoded.boardsUrl)
+    assertEquals(telemostUrl, decoded.boardsUrl)
+    assertEquals("telemost", decoded.transport)
   }
 
   @Test
